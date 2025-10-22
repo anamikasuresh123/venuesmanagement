@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Capacity</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .available {
+            color: green;
+        }
+
+        .full {
+            color: red;
+        }
+        .btn{
+            margin-left: 300px;
+            padding: 10px;
+           background-color: aquamarine;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Venue Capacity Details</h2>
+        <button class="btn" onclick="window.location='/add_capacity'">+ Add Cappacity</button>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Venue Name</th>
+                <th>Total Capacity</th>
+                <th>Booked Capacity</th>
+                <th>Available Capacity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Auditorium</td>
+                <td>200</td>
+                <td>150</td>
+                <td>50</td>
+                <td class="status available">Available</td>
+            </tr>
+            <tr>
+                <td>Conference Hall</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td class="status full">Full</td>
+            </tr>
+            <tr>
+                <td>Meeting Room A</td>
+                <td>50</td>
+                <td>30</td>
+                <td>20</td>
+                <td class="status available">Available</td>
+            </tr>
+            <tr>
+                <td>Outdoor Lawn</td>
+                <td>300</td>
+                <td>250</td>
+                <td>50</td>
+                <td class="status available">Available
+                    
+                </td>
+                
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Requests</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body {
+    padding: 20px;
+    background-color: #f8f9fa;
+  }
+  table {
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .modal-header {
+    background-color: #007bff;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="mb-4">Booking Requests</h2>
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>Description</th>
+        <th>Date</th>
+        <th>VENUE</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="bookingTable">
+      {% for i in book %}
+      <tr>
+        <td>{{i.Description}}</td>
+        <td>{{i.Date}}</td>
+        <td>{{i.VENUE.VenueName}}</td>
+
+       
+        <td>
+          <a href="/DeleteBook/{{i.id}}"><button class="btn btn-sm btn-primary" onclick="editBooking(this)">Delete</button></a>
+        </td>
+      </tr>
+    {% endfor %}
+   
+      <!-- More rows can be added dynamically -->
+    </tbody>
+  </table>
+</div>
+
+<!-- Edit Booking Modal -->
+<div class="modal fade" id="editBookingModal" tabindex="-1" aria-labelledby="editBookingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editBookingModalLabel">Edit Booking</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editBookingForm">
+          <input type="hidden" id="rowIndex">
+          <div class="mb-3">
+            <label for="bookingName" class="form-label">Name</label>
+            <input type="text" class="form-control" id="bookingName" required>
+          </div>
+          <div class="mb-3">
+            <label for="bookingVenue" class="form-label">Venue</label>
+            <input type="text" class="form-control" id="bookingVenue" required>
+          </div>
+          <div class="mb-3">
+            <label for="bookingDate" class="form-label">Date</label>
+            <input type="date" class="form-control" id="bookingDate" required>
+          </div>
+          <div class="mb-3">
+            <label for="bookingStatus" class="form-label">Status</label>
+            <select class="form-select" id="bookingStatus">
+              <option>Pending</option>
+              <option>Approved</option>
+              <option>Rejected</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

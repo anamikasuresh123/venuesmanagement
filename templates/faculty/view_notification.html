@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Notifications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 15px;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e0f0ff;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .status.read {
+            background-color: #28a745;
+        }
+
+        .status.unread {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Notifications</h1>
+        <table>
+            <thead>
+                <tr>
+              
+                    <th>TiNotificationtle</th>
+                    <th>Date</th>
+               
+                    
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in noti %}
+                <tr>
+                    <td>{{i.Notification}}</td>
+                    <td>{{i.Date}}</td>
+                  
+                    
+                </tr>
+          {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

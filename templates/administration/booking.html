@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Management</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f9;
+    padding: 20px;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  table {
+    width: 80%;
+    margin: auto;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  th, td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+  th {
+    background-color: #007BFF;
+    color: #fff;
+  }
+  tr:hover {
+    background-color: #f1f1f1;
+  }
+  .approve-btn, .reject-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+  }
+  .approve-btn {
+    background-color: #28a745;
+  }
+  .reject-btn {
+    background-color: #dc3545;
+  }
+  .status {
+    font-weight: bold;
+  }
+  .approved {
+    color: #28a745;
+  }
+  .rejected {
+    color: #dc3545;
+  }
+</style>
+</head>
+<body>
+
+<h2>Manage Bookings</h2>
+
+<table>
+  <thead>
+    <tr>
+   
+      <th>Description</th>
+      <th>Status</th>
+      <th>Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in book %}
+    <tr>
+      <td>{{i.Description}}</td>
+      <td>{{i.Status}}</td>
+      <td>{{i.Date}}</td>
+      
+
+
+    
+      <td>
+        {% if i.Status == "pending" %}
+       <a href="/ApprovetBook/{{i.id}}"> <button>Approve</button></a>
+        <a href="/RejectBook/{{i.id}}"><button>Reject</button></a>
+        {% elif i.Status == "book" %}
+        <a href="/RejectBook/{{i.id}}"><button>Reject</button></a>
+        {% else %}
+        <a href="/ApprovetBook/{{i.id}}"><button>Approve</button></a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  
+  </tbody>
+</table>
+
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .profile-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .profile-header {
+            text-align: center;
+        }
+
+        .profile-header img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .profile-header h2 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .profile-header p {
+            color: #777;
+            margin: 5px 0 20px 0;
+        }
+
+        .profile-details {
+            list-style: none;
+            padding: 0;
+        }
+
+        .profile-details li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-details li span {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .edit-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .edit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        @media(max-width: 600px){
+            .profile-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            
+            <h2>{{ faculty.FullNamee }}</h2>
+            <p>{{faculty.DEPARTMENTID.Department}}</p>
+        </div>
+
+        <ul class="profile-details">
+            <li><span>Email:</span> {{faculty.Email}}</li>
+            <li><span>Phone:</span> {{faculty.Phone}}</li>
+            <li><span>Address:</span> {{faculty.Designation}}</li>
+        
+        </ul>
+
+      
+    </div>
+
+</body>
+</html>

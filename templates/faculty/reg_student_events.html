@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Event Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .registration-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .registration-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .registration-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .registration-form input,
+        .registration-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .registration-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .registration-form button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <form class="registration-form" method="post">
+        {% csrf_token %}
+        <h2>Event Registration</h2>
+        
+        <label for="studentName">Student Name</label>
+        <select id="studentName" name="STUDENT" required>
+            <option value="">--Select Name--</option>
+              {% for i in stud %}
+    <option value="{{i.id}}">{{i.VenueName}}</option>
+          {% endfor %}
+           </select>
+
+       
+
+
+
+        <label for="event">Select Event</label>
+        <select id="event" name="EVENT" required>
+                 {% for i in event %}
+    <option value="{{i.id}}">{{i.Event}}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+
+</body>
+</html>

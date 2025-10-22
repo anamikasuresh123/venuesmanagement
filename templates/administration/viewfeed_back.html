@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        table tr:hover {
+            background-color: #ddd;
+        }
+
+        .no-feedback {
+            text-align: center;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Feedback List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feedback</th>
+                    <th>Date</th>
+                    <th>Rating</th>
+                   
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in feed %}
+                <tr>
+                    <td>{{i.Feedback}}</td>
+                    <td>{{i.Date}}</td>
+                    <td>{{i.Rating}}</td>
+                    
+                </tr>
+              {% endfor %}
+                <!-- More feedback rows here -->
+            </tbody>
+        </table>
+
+        <!-- Optional: show when there is no feedback -->
+        <!-- <div class="no-feedback">No feedback available.</div> -->
+    </div>
+</body>
+</html>

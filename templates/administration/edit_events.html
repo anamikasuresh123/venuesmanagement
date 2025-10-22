@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add Event Details</h2>
+        <form  method="post">
+            {% csrf_token %}
+            <label for="eventName">Event Name</label>
+            <input type="text" id="eventName" name="Event" placeholder="Enter event name"  value="{{edit.Event}}">
+
+            <label for="eventDate">Date /Time</label>
+            <input type="datetime-local" id="eventDate" name="Date" value="{{edit.Date | date:'Y-m-d\\TH:i' }}">
+
+ <label for="venue" class="form-label">Select Venue</label>
+  <select class="form-select" id="venue" name="venue" required>
+    <option selected disabled value="">-- Choose a Venue --</option>
+    {% for i in add %}
+    <option value="{{i.id}}" {% if edit.VENUEID.id == i.id %}selected{% endif %}>{{i.VenueName}}</option>
+    {% endfor %}
+  </select>
+
+    
+
+            <label for="description">Event Description</label>
+            <textarea id="description" name="Description" rows="4" placeholder="Enter event description"   >{{edit.Description}}</textarea>
+
+            <label for="capacity">Capacity</label>
+            <input type="number" id="capacity" name="Status" placeholder="Number of attendees" value="{{edit.Status}}">
+
+
+            <button type= "submit">Add Event</button>
+        </form>
+    </div>
+</body>
+</html>

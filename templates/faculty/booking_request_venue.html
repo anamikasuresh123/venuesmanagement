@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venue Booking Request</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .booking-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+
+        .booking-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .booking-form label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        .booking-form button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .booking-form button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <form class="booking-form" method="post">
+        {% csrf_token %}
+        <h2>Venue Booking Request</h2>
+
+        
+        <label for="venue">Select Venue</label>
+        <select id="venue" name="VENUE" required>
+            <option value="">--Select Venue--</option>
+            {% for i in venue %}
+            <option value="{{i.id}}">{{i.VenueName}}</option>
+            {% endfor %}
+            
+        </select>
+
+        <label for="date">Booking Date</label>
+        <input type="date" id="date" name="Date" required>
+
+
+        <label for="purpose">Purpose of Booking</label>
+        <textarea id="purpose" name="Description" placeholder="Reason for booking" rows="4" required></textarea>
+
+        <button type="submit">Submit Request</button>
+    </form>
+
+</body>
+</html>

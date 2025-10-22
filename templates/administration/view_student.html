@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Students</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: #2ecc71;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student List</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Place</th>
+                <th>Email</th>
+                <th>phone</th>
+                <th>Img</th>
+              
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in stud %}
+            <tr>
+              <td>{{i.Name}}</td>
+              <td>{{i.Place}}</td>
+              <td>{{i.Email}}</td>
+              <td>{{i.phone}}</td>
+              {% if i.Img %}
+              <td><img src="{{i.Img.url}}" alt=""></td>
+              {% else %}
+              <td>no file associated with it</td>
+              {% endif %}
+            
+
+                
+            </tr>
+            {% endfor %}
+         
+            <!-- Add more student rows here -->
+        </tbody>
+    </table>
+</body>
+</html>

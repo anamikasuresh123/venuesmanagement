@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Events</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .action-buttons button {
+            padding: 6px 10px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: #2196F3;
+        }
+
+        .delete-btn {
+            background-color: #f44336;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>View Events</h2>
+            <button class="btn" onclick="window.location='/add_events'">+ Add venues</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Description</th>
+                <th>Capacity</th>
+                <th>Date</th>
+                <th>Action</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in event %}
+            <tr>
+                
+               <td>{{i.Event}}</td> 
+               <td>{{i.Description}}</td> 
+               <td>{{i.Status}}</td> 
+                <td>{{i.Date}}</td>
+             
+                    <td class="actions">
+                
+                <a href="/DeleteEvent/{{i.id}}"><button class="btn" style="background:var(--danger);">Delete</button></a>
+                <a href="/edit_events/{{i.id}}"><button class="btn" style="background:var(--danger);">Edit</button></a>
+
+              </td>
+               
+          </tr>
+            <!-- Add more rows as needed -->
+             {% endfor %}
+
+
+        </tbody>
+    </table>
+
+</body>
+</html>
